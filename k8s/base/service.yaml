@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: we-ho-st
+spec:
+  selector:
+    app.kubernetes.io/name: we-ho-st
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http
+  type: ClusterIP

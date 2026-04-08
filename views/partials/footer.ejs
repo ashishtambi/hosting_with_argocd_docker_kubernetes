@@ -1,0 +1,40 @@
+    </main>
+
+    <button class="chat-launch" id="chatLaunch" aria-controls="chatWidget" aria-expanded="false">Need Help?</button>
+    <aside class="chat-widget" id="chatWidget" aria-live="polite">
+      <div class="chat-head">
+        <strong>Live Chat</strong>
+        <button id="chatClose" aria-label="Close chat">x</button>
+      </div>
+      <p>Hi there! This is demo chat. Connect your real chat provider here.</p>
+      <ul>
+        <li>Avg response: &lt; 5 min</li>
+        <li>24/7 support desk</li>
+        <li>Migration experts available</li>
+      </ul>
+      <a class="btn btn-primary" href="/contact">Start Conversation</a>
+    </aside>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>We-ho-st</h3>
+          <p>India-focused hosting and infrastructure management for startups, SMEs, and enterprises.</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <p>Shared Hosting</p>
+          <p>VPS & Dedicated Servers</p>
+          <p>Cloud & DevOps Management</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><%= company.address %></p>
+          <p><a href="tel:+919876543210"><%= company.phone %></a></p>
+          <p><a href="mailto:<%= company.email %>"><%= company.email %></a></p>
+        </div>
+      </div>
+      <p class="copyright">&copy; <%= currentYear %> <%= company.name %>. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

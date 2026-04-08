@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <meta name="description" content="<%= metaDescription %>" />
+    <meta name="keywords" content="web hosting india, vps india, dedicated servers india, cloud management, devops services" />
+    <meta name="author" content="<%= company.name %>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="<%= title %>" />
+    <meta property="og:description" content="<%= metaDescription %>" />
+    <meta property="og:site_name" content="<%= company.name %>" />
+    <link rel="canonical" href="<%= currentPath === '/' ? '' : currentPath %>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/main.js"></script>
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <span class="blur-orb orb-one"></span>
+      <span class="blur-orb orb-two"></span>
+      <span class="grid-overlay"></span>
+    </div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="/" aria-label="Go to homepage">
+          <span class="brand-badge">WH</span>
+          <span>
+            <strong>We-ho-st</strong>
+            <small>India Hosting & Infra</small>
+          </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+
+        <nav class="nav" id="mainNav">
+          <a class="<%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a>
+          <a class="<%= currentPath === '/services' ? 'active' : '' %>" href="/services">Services</a>
+          <a class="<%= currentPath === '/pricing' ? 'active' : '' %>" href="/pricing">Pricing</a>
+          <a class="<%= currentPath === '/about' ? 'active' : '' %>" href="/about">About</a>
+          <a class="<%= currentPath === '/testimonials' ? 'active' : '' %>" href="/testimonials">Testimonials</a>
+          <a class="<%= currentPath === '/contact' ? 'active' : '' %>" href="/contact">Contact</a>
+          <a class="cta-link <%= currentPath === '/get-quote' ? 'active' : '' %>" href="/get-quote">Get a Quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>

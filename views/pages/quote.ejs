@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<section class="container page-hero reveal">
+  <p class="eyebrow">Get a Quote</p>
+  <h1>Request a Custom Hosting or Infrastructure Quote</h1>
+  <p>Tell us what you need and we will share architecture recommendations and pricing in INR.</p>
+</section>
+
+<section class="container section reveal">
+  <article class="form-card form-wide">
+    <h2>Project Quote Form</h2>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert alert-error">
+        <ul>
+          <% errors.forEach((error) => { %>
+            <li><%= error %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <% if (successMessage) { %>
+      <div class="alert alert-success"><%= successMessage %></div>
+    <% } %>
+
+    <form method="post" action="/get-quote" class="quote-grid" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" maxlength="80" required value="<%= formData.name || '' %>" />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="120" required value="<%= formData.email || '' %>" />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" maxlength="25" required value="<%= formData.phone || '' %>" placeholder="+91XXXXXXXXXX" />
+
+      <label for="companyName">Company Name</label>
+      <input id="companyName" name="companyName" type="text" maxlength="120" required value="<%= formData.companyName || '' %>" />
+
+      <label for="serviceType">Type of Service</label>
+      <select id="serviceType" name="serviceType" required>
+        <option value="">Select a service</option>
+        <% allowedServiceTypes.forEach((option) => { %>
+          <option value="<%= option %>" <%= formData.serviceType === option ? 'selected' : '' %>><%= option %></option>
+        <% }) %>
+      </select>
+
+      <label for="projectDetails">Project Details</label>
+      <textarea id="projectDetails" name="projectDetails" rows="7" maxlength="4000" required><%= formData.projectDetails || '' %></textarea>
+
+      <button class="btn btn-primary" type="submit">Submit Quote Request</button>
+    </form>
+  </article>
+</section>
+
+<%- include('../partials/footer') %>

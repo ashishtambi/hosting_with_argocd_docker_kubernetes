@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+
+<section class="container page-hero reveal">
+  <p class="eyebrow">Testimonials</p>
+  <h1>Trusted by Businesses Across India</h1>
+  <p>Realistic sample reviews representing the kind of feedback our clients share after migration and managed support.</p>
+</section>
+
+<section class="container section reveal">
+  <div class="grid cards-3">
+    <% testimonials.forEach((item) => { %>
+      <article class="testimonial-card testimonial-full">
+        <p class="rating"><%= buildStars(item.rating) %></p>
+        <p>"<%= item.review %>"</p>
+        <footer>
+          <strong><%= item.name %></strong>
+          <span><%= item.city %> - <%= item.company %></span>
+        </footer>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section reveal split-cta">
+  <article>
+    <h2>Want similar results for your business?</h2>
+    <p>Let us audit your current stack and suggest a performance-focused migration plan.</p>
+  </article>
+  <a class="btn btn-primary" href="/get-quote">Request Migration Quote</a>
+</section>
+
+<%- include('../partials/footer') %>

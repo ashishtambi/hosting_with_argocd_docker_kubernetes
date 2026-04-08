@@ -1,0 +1,82 @@
+<%- include('../partials/header') %>
+
+<section class="container page-hero reveal">
+  <p class="eyebrow">Pricing</p>
+  <h1>Simple, Transparent Pricing in INR</h1>
+  <p>Pick monthly for flexibility or yearly for savings. All plans include core security and 24/7 support.</p>
+</section>
+
+<section class="container section reveal">
+  <div class="billing-toggle" role="group" aria-label="Billing period selector">
+    <button type="button" class="toggle-btn active" data-billing="monthly">Monthly</button>
+    <button type="button" class="toggle-btn" data-billing="yearly">Yearly (Save up to 16%)</button>
+  </div>
+
+  <div class="grid cards-3" id="pricingCards">
+    <% pricingPlans.forEach((plan) => { %>
+      <article class="pricing-card <%= plan.featured ? 'featured' : '' %>">
+        <h2><%= plan.name %></h2>
+        <p><%= plan.bestFor %></p>
+        <p class="price" data-monthly="<%= plan.monthly %>" data-yearly="<%= plan.yearly %>">
+          ₹<span class="price-value"><%= plan.monthly %></span>
+          <small class="price-unit">/month</small>
+        </p>
+        <ul>
+          <li><strong>Storage:</strong> <%= plan.storage %></li>
+          <li><strong>Bandwidth:</strong> <%= plan.bandwidth %></li>
+          <li><strong>Websites:</strong> <%= plan.websites %></li>
+          <li><strong>Support:</strong> <%= plan.support %></li>
+          <li><strong>Backups:</strong> <%= plan.backups %></li>
+          <li><strong>Migration:</strong> <%= plan.migration %></li>
+        </ul>
+        <a class="btn btn-primary" href="/get-quote">Choose <%= plan.name %></a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section reveal">
+  <div class="section-head">
+    <h2>Plan Comparison</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <% pricingPlans.forEach((plan) => { %>
+            <th><%= plan.name %></th>
+          <% }) %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Monthly Price</td>
+          <% pricingPlans.forEach((plan) => { %><td>₹<%= plan.monthly %></td><% }) %>
+        </tr>
+        <tr>
+          <td>Yearly Price</td>
+          <% pricingPlans.forEach((plan) => { %><td>₹<%= plan.yearly %></td><% }) %>
+        </tr>
+        <tr>
+          <td>Storage</td>
+          <% pricingPlans.forEach((plan) => { %><td><%= plan.storage %></td><% }) %>
+        </tr>
+        <tr>
+          <td>Bandwidth</td>
+          <% pricingPlans.forEach((plan) => { %><td><%= plan.bandwidth %></td><% }) %>
+        </tr>
+        <tr>
+          <td>Website Count</td>
+          <% pricingPlans.forEach((plan) => { %><td><%= plan.websites %></td><% }) %>
+        </tr>
+        <tr>
+          <td>Support</td>
+          <% pricingPlans.forEach((plan) => { %><td><%= plan.support %></td><% }) %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

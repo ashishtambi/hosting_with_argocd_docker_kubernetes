@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+
+<section class="container page-hero reveal">
+  <p class="eyebrow">Services</p>
+  <h1>Hosting &amp; Infrastructure Services</h1>
+  <p>From affordable shared hosting to enterprise DevOps management, we cover complete infrastructure operations.</p>
+</section>
+
+<section class="container section reveal">
+  <div class="service-detail-list">
+    <% services.forEach((service) => { %>
+      <article class="service-detail" id="<%= service.key %>">
+        <header>
+          <span class="service-icon"><%= service.icon %></span>
+          <div>
+            <h2><%= service.title %></h2>
+            <p><%= service.subtitle %></p>
+            <p class="service-price">Starting from ₹<%= service.startingPrice %>/month</p>
+          </div>
+        </header>
+
+        <div class="grid cards-3">
+          <div>
+            <h3>Features</h3>
+            <ul>
+              <% service.features.forEach((feature) => { %>
+                <li><%= feature %></li>
+              <% }) %>
+            </ul>
+          </div>
+          <div>
+            <h3>Benefits</h3>
+            <ul>
+              <% service.benefits.forEach((benefit) => { %>
+                <li><%= benefit %></li>
+              <% }) %>
+            </ul>
+          </div>
+          <div>
+            <h3>Use Cases</h3>
+            <ul>
+              <% service.useCases.forEach((useCase) => { %>
+                <li><%= useCase %></li>
+              <% }) %>
+            </ul>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section reveal split-cta">
+  <article>
+    <h2>Need a custom infra setup?</h2>
+    <p>Tell us your workload and we will suggest the right architecture with pricing in INR.</p>
+  </article>
+  <a class="btn btn-primary" href="/get-quote">Request Custom Quote</a>
+</section>
+
+<%- include('../partials/footer') %>

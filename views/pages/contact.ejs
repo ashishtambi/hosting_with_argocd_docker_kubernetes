@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<section class="container page-hero reveal">
+  <p class="eyebrow">Contact</p>
+  <h1>Get in Touch with Our 24/7 Team</h1>
+  <p>Need help with hosting, migration, cloud operations, or incident support? We are here around the clock.</p>
+</section>
+
+<section class="container section reveal">
+  <div class="grid cards-2 form-layout">
+    <article class="form-card">
+      <h2>Contact Form</h2>
+
+      <% if (errors && errors.length) { %>
+        <div class="alert alert-error">
+          <ul>
+            <% errors.forEach((error) => { %>
+              <li><%= error %></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <% if (successMessage) { %>
+        <div class="alert alert-success"><%= successMessage %></div>
+      <% } %>
+
+      <form method="post" action="/contact" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" maxlength="80" required value="<%= formData.name || '' %>" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="120" required value="<%= formData.email || '' %>" />
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" maxlength="25" required value="<%= formData.phone || '' %>" placeholder="+91XXXXXXXXXX" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" maxlength="2000" required><%= formData.message || '' %></textarea>
+
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </article>
+
+    <aside class="contact-details">
+      <h2>Visit or Call Us</h2>
+      <p><strong>Address:</strong> <%= company.address %></p>
+      <p><strong>Phone:</strong> <a href="tel:+919876543210"><%= company.phone %></a></p>
+      <p><strong>Email:</strong> <a href="mailto:<%= company.email %>"><%= company.email %></a></p>
+      <p><strong>Support:</strong> 24/7 Live Ops Team</p>
+
+      <iframe
+        title="We-ho-st Office Location"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=HSR+Layout+Bengaluru&output=embed"
+      ></iframe>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
